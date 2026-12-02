@@ -14,11 +14,11 @@ A.CONFIG = {
   },
   // 하루 시간이 끝났을 때 잠드는 주인공 그림, 안내 문구
   lock: {
-    image: 'images/elephant.webp',
-    imageAlt: '잠든 코끼리',
-    title: '오늘은 여기까지!',
+    image: 'images/rabbit-sleepy.webp',
+    imageAlt: '졸린 토끼 토토',
+    title: '토토가 졸려요',
     sub: '내일 또 만나요<br>See you tomorrow! Good night!',
-    speech: 'See you tomorrow! Good night!',
+    speech: [{ text: '토토가 졸려요', lang: 'ko-KR' }, { text: 'See you tomorrow! Good night!' }],
     unlockSpeech: 'Welcome back!',
   },
   // 하루 놀이 시간 (분)

@@ -1,5 +1,5 @@
 // 한 번 열면 인터넷 없이도 열리도록 파일을 저장해 두는 서비스 워커
-const CACHE = 'sing-outside-v16';
+const CACHE = 'sing-outside-v17';
 const CACHE_PREFIX = 'sing-outside-';   // 같은 주소의 다른 앱 캐시는 건드리지 않는다
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css', 'fonts/Jua.woff2', 'libs/confetti.js',
@@ -13,7 +13,7 @@ const FILES = [
   'images/butterfly.webp', 'images/cablecar.webp', 'images/cactus.webp', 'images/canoe.webp', 'images/car.webp', 'images/cart.webp',
   'images/castle.webp', 'images/church.webp', 'images/circustent.webp', 'images/cleaner.webp', 'images/cloud.webp', 'images/comet.webp',
   'images/cook.webp', 'images/delivery.webp', 'images/departmentstore.webp', 'images/detective.webp', 'images/doctor.webp', 'images/droplet.webp',
-  'images/earth.webp', 'images/elephant.webp', 'images/factory.webp', 'images/factoryworker.webp', 'images/farmer.webp', 'images/ferry.webp',
+  'images/earth.webp', 'images/elephant.webp', 'images/rabbit-sleepy.webp', 'images/factory.webp', 'images/factoryworker.webp', 'images/farmer.webp', 'images/ferry.webp',
   'images/firefighter.webp', 'images/firetruck.webp', 'images/fishingpole.webp', 'images/flower.webp', 'images/flyingsaucer.webp', 'images/fountain.webp',
   'images/fourleafclover.webp', 'images/frog.webp', 'images/gasstation.webp', 'images/girl.webp', 'images/goggles.webp', 'images/guard.webp',
   'images/hairdresser.webp', 'images/helicopter.webp', 'images/hospital.webp', 'images/hotel.webp', 'images/house.webp', 'images/ice.webp',
