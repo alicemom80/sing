@@ -326,3 +326,8 @@ html, body { margin: 0; height: 100%; color: var(--ink);
   .rotate-icon { font-size: 64px; line-height: 1; animation: rotate-hint 1.8s ease-in-out infinite; }
 }
 @keyframes rotate-hint { 0%, 20% { transform: rotate(-90deg); } 60%, 100% { transform: rotate(0); } }
+
+/* 쿠니네 앱과 같은 동그란 그림 버튼 (images/ui) */
+.uibtn { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; overflow: visible; }
+.uibtn .uiico { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .22)); }
+.bookbtn .uiico { width: 1.5em; height: 1.5em; pointer-events: none; }

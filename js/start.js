@@ -179,7 +179,7 @@
       letters.append(s);
     });
     const hero = el('div', 'starthero', img(HERO, 'heropic'));
-    const go = el('button', 'btn startbtn', '▶');
+    const go = el('button', 'btn startbtn uibtn', A.uiIcon('play'));
     go.setAttribute('aria-label', '시작');
     go.onclick = () => {
       if (isInApp()) { openOutside(); return; }   // 앱 안 브라우저(카카오톡 등)에서는 ▶가 바깥 브라우저로 연다

@@ -157,6 +157,8 @@
     }
     sayNow(input, queue);
   };
+  // 쿠니네 앱과 같은 동그란 그림 버튼 (images/ui/<이름>.webp)
+  A.uiIcon = (name) => `<img class="uiico" src="images/ui/${name}.webp" alt="" draggable="false">`;
   A.say = (w, queue = false) => A.speak(w.say, queue);
   // 영어 한 번, 이어서 한글 한 번 (단어 칩·단어 카드용)
   A.bothParts = (w) => [{ text: w.say }, { text: w.ko, lang: 'ko-KR' }];
@@ -331,13 +333,13 @@
   // 위쪽 바: 뒤로가기, 제목, 스피커
   A.topbar = (title, onBack, withSpeaker) => {
     const bar = A.el('div', 'topbar');
-    const back = A.el('button', 'btn round', onBack ? '⬅' : '🏠');
+    const back = A.el('button', 'btn round uibtn', A.uiIcon(onBack ? 'back' : 'home'));
     back.setAttribute('aria-label', '뒤로');
     back.onclick = () => { A.stopSpeech(); (onBack || A.home)(); };
     const t = A.el('div', 'title', title);
     bar.append(back, t);
     if (withSpeaker) {
-      const sp = A.el('button', 'btn round speaker', '🔊');
+      const sp = A.el('button', 'btn round speaker uibtn', A.uiIcon('speaker'));
       sp.id = 'speaker';
       sp.setAttribute('aria-label', '소리 듣기');
       sp.onclick = () => {

@@ -185,7 +185,7 @@
     const tip = el('span', 'ptip', '1초간 꾹 눌러주세요');
     tip.hidden = true;
     let tipTimer = null;
-    const b = el('button', 'pbtn', '⚙️');
+    const b = el('button', 'pbtn uibtn', A.uiIcon('settings'));
     b.setAttribute('aria-label', '부모님 메뉴, 1초 동안 누르고 있기');
     // 아이가 톡 누르면 안내 말풍선만
     b.onclick = () => {
