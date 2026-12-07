@@ -8,6 +8,8 @@
   const HELD_FLAG_MS = 800;    // 꾹 누르기 뒤에 따라오는 click을 무시하는 시간
   const DEFAULT_LIMIT_MIN = PLAY.default;
   const MORE_MINUTES = PLAY.more;
+  const DAILY_MAX_MIN = PLAY.dailyMax;   // 하루에 놀 수 있는 시간의 맨 위 (늘려도 이만큼까지만)
+  const TEST_MODE = /[?&]test=1/.test(location.search);   // 주소 끝에 ?test=1 을 붙였을 때만 시험용 버튼이 보인다
   const WARN_BEFORE_MS = MINUTE;
   const TICK_MS = 1000;
   const MAX_GAP_MS = 5000;     // 기기가 잠들었다 깨어난 틈은 이만큼만 센다
@@ -22,6 +24,7 @@
 
   let state = fresh();
   try { state = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch (e) { state = fresh(); }
+  if (!TEST_MODE && state.limitMin !== DEFAULT_LIMIT_MIN) state = { ...state, limitMin: DEFAULT_LIMIT_MIN };   // 시험용 1분이 남아 있으면 되돌린다
   if (state.day !== today()) state = { ...state, day: today(), usedMs: 0, bonusMs: 0 };   // 날짜가 바뀌면 처음부터
   const save = () => {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 저장 불가 기기는 무시 */ }
@@ -31,7 +34,14 @@
   const limitMs = () => state.limitMin * MINUTE + state.bonusMs;
   const leftMs = () => limitMs() - state.usedMs;
   // 지금부터 minutes분 더 (이미 넘긴 시간은 메워 준다)
-  const addTime = (minutes) => update({ bonusMs: state.bonusMs + Math.max(state.usedMs - limitMs(), 0) + minutes * MINUTE });
+  const capReached = () => limitMs() >= DAILY_MAX_MIN * MINUTE;
+  // 지금부터 minutes분 더 (이미 넘긴 시간은 메워 주되, 하루에 놀 수 있는 시간은 DAILY_MAX_MIN분까지만). 더할 수 없으면 false
+  const addTime = (minutes) => {
+    const newLimit = Math.min(Math.max(state.usedMs, limitMs()) + minutes * MINUTE, DAILY_MAX_MIN * MINUTE);
+    if (newLimit <= state.usedMs) return false;
+    update({ bonusMs: newLimit - state.limitMin * MINUTE });
+    return true;
+  };
 
   /* ---------- 꾹 누르기 ---------- */
   function holdable(node, done) {
@@ -79,7 +89,7 @@
     const hold = el('button', 'lockhold', '🔒 부모님: 1초 동안 누르기');
     hold.setAttribute('aria-label', '부모님: 1초 동안 누르면 다시 놀 수 있어요');
     holdable(hold, () => {
-      addTime(state.limitMin);
+      addTime(MORE_MINUTES);
       lockNode.remove();
       lockNode = null;
       A.sfx('ok');
@@ -89,7 +99,7 @@
       <div class="zzz" aria-hidden="true">Z z z</div>
       <img class="sleepy" src="${LOCK.image}" alt="${LOCK.imageAlt}" draggable="false">
       <p>${LOCK.title}<small>${LOCK.sub}</small></p>`);
-    lockNode.append(hold);
+    if (!capReached()) lockNode.append(hold);   // 하루 최대 시간을 다 쓰면 풀기 버튼이 없다
     document.body.append(lockNode);
     A.speak(LOCK_SPEECH);
   }
@@ -151,7 +161,10 @@
     panel.append(
       el('h3', '', '부모님 메뉴'),
       el('div', 'pleft', `오늘 남은 놀이 시간: 약 ${left}분 · 스티커 ${A.stickers.total()}/${A.stickers.all()}`),
-      row('놀이 시간', btn(`${MORE_MINUTES}분 더 놀기`, () => { addTime(MORE_MINUTES); toast(`${MORE_MINUTES}분 더 놀 수 있어요`); renderMenu(); })),
+      row('놀이 시간', btn(`${MORE_MINUTES}분 더 놀기`, () => {
+        if (!addTime(MORE_MINUTES)) { toast(`오늘은 최대 ${DAILY_MAX_MIN}분까지 놀 수 있어요`); return; }
+        toast(`${MORE_MINUTES}분 더 놀 수 있어요 (하루 최대 ${DAILY_MAX_MIN}분)`); renderMenu();
+      })),
       row('시간 제한',
         btn(`${DEFAULT_LIMIT_MIN}분`, () => { update({ limitMin: DEFAULT_LIMIT_MIN }); renderMenu(); }, state.limitMin === DEFAULT_LIMIT_MIN ? 'on' : '')),
       row('진행 기록 지우기', btn(resetArmed ? '한 번 더 누르기' : '지우기', () => {

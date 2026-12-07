@@ -22,7 +22,7 @@ A.CONFIG = {
     unlockSpeech: 'Welcome back!',
   },
   // 하루 놀이 시간 (분)
-  playMinutes: { default: 15, more: 15 },
+  playMinutes: { default: 15, more: 5, dailyMax: 30 },   // 하루에 놀 수 있는 시간은 늘려도 합쳐서 dailyMax분까지
   // 보상 규칙 (기획서 6장): 게임 1회 별 1~3개, 별 10개마다 스티커 1장
   rewards: { maxStars: 3, starsPerSticker: 10 },
   // 모든 주제를 끝냈을 때 받는 특별 스티커
