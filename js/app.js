@@ -44,7 +44,9 @@
       b.onclick = () => A.themePage(t);
       grid.append(b);
     });
-    page.append(grid);
+    const cardPlay = el('button', 'btn cardplaybtn', '<span class="gicon">👨‍👩‍👧</span> <b>단어 카드놀이</b> <small>부모님과 함께 · Word Cards</small>');
+    cardPlay.onclick = () => A.cardPlay();
+    page.append(cardPlay, grid);   // 단어 카드놀이 버튼은 주제 카드들 위에 가로로 한 줄
     const sb = el('button', 'btn bookbtn', `${A.uiIcon('star')} <b>스티커북</b> <span>${A.stickers.total()} / ${A.stickers.all()}</span>`);
     sb.onclick = () => A.stickers.book(A.home);
     page.append(sb, el('div', 'credit small', '<i class="igicon"></i>instagram <b>@alicemom80</b>'));
