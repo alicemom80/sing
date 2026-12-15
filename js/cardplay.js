@@ -1,4 +1,4 @@
-// 단어 카드놀이 (부모님과 함께): 앱의 모든 단어를 한 단어마다 화면 3장으로 보여 준다.
+// 단어 카드놀이 (부모님과 함께): 앱의 모든 단어를 한 단어마다 화면 3장으로 보여 준다. 순서는 열 때마다 섞인다.
 //   ① 그림만 크게 (영어로 읽어 준다)  ② 한글 큰 글자 (한글로 읽어 준다)  ③ 영어 글자만 (영어로 읽어 준다)
 // 버튼 없이 손가락으로 밀어서 넘긴다 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 앞). 살짝 누르면 소리를 다시 들려준다.
 // 별·스티커는 없다. 놀이 시간 제한은 다른 화면과 똑같이 적용된다.
@@ -21,9 +21,20 @@
   const HINT_TEXT = '👈 손으로 밀어서 넘겨요';
   const KO = 'ko-KR';
 
+  // 섞은 새 목록을 돌려준다 (원본은 그대로)
+  const shuffled = (list) => {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  };
+
   A.cardPlay = function () {
     A.target = null; A.targetText = null;
-    const items = A.THEMES.filter(t => !t.soon).flatMap(t => t.words.map(w => ({ w, t })));
+    const items = shuffled(A.THEMES.filter(t => !t.soon).flatMap(t => t.words.map(w => ({ w, t }))));
+    // 열 때마다 순서가 달라진다 (뒤쪽 카드도 골고루 만나도록)
     const total = items.length * STEPS;   // 마지막(total 번째) 화면은 '다 봤어요!'
     let pos = 0, busy = false, hintSeen = false, drag = null, cur = null, themeId = '';
 
@@ -76,7 +87,7 @@
       const step = idx % STEPS;
       const body = step === 0 ? A.img(w, 'cp-img') : `<div class="cp-big">${step === 1 ? w.ko : w.en}</div>`;
       const dots = [0, 1, 2].map(i => `<i${i === step ? ' class="on"' : ''}></i>`).join('');
-      const meta = `${t.icon} ${t.ko} · ${t.words.indexOf(w) + 1}/${t.words.length}`;
+      const meta = `${t.icon} ${t.ko} · ${Math.floor(idx / STEPS) + 1}/${items.length}`;
       const hint = idx === 0 && !hintSeen ? `<div class="cp-hint">${HINT_TEXT}</div>` : '';
       return el('div', `cp-slide cp-s${step}`, `<div class="cp-meta">${meta}</div>${body}${hint}<div class="cp-dots">${dots}</div>`);
     };
